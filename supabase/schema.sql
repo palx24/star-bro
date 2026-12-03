@@ -15,7 +15,8 @@ create policy "logged in users can read scripts"
   on scripts for select to authenticated using (true);
 
 create policy "users can insert own scripts"
-  on scripts for insert to authenticated with check (auth.uid() = user_id);
+  on scripts for insert to authenticated
+  with check (auth.uid() = user_id and is_winner = false);
 
 create or replace view script_previews as
   select id, title, kind, author_name, left(body, 300) as preview, is_winner, created_at
